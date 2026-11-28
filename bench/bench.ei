@@ -3,7 +3,7 @@
 //   sh scripts/bench.sh [N]       (N round trips, default 5000)
 
 import std.env
-import std.serial
+import std.serialization
 import std.strings
 import std.time
 import postgres

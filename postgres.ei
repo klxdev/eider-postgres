@@ -8,7 +8,7 @@
 //!   cache, transactions and savepoints, COPY, LISTEN/NOTIFY, cancellation, deadlines).
 //! - `postgres.pool`: a bounded connection pool for tasks.
 //! - `postgres.typed`: `query[T]` and `execute_with[P]`, rows decoded into records and
-//!   parameters taken from records through `std/serial`.
+//!   parameters taken from records through `std/serialization`.
 //! - `postgres.secure`: sslmode=require / verify-full over eider-tls; `postgres.client` uses it.
 //! - `postgres.wire`: the protocol messages, encoded and strictly decoded (a hostile server
 //!   gets an `Err`, never a trap); `postgres.codec`: the text and binary forms of the types;

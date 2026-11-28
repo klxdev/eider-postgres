@@ -1,7 +1,7 @@
 // Typed queries: rows into records (with renames, options, lists, times), parameters from records
 // and lists, and every kind of mismatch as a Decode error that names the column.
 
-import std.serial
+import std.serialization
 import std.time
 import postgres
 import postgres.client
@@ -11,7 +11,7 @@ import postgres.tests.util
 @[derive(Serialize, Deserialize)]
 type User = {
     id: i64,
-    @[serial(name = "full_name")] name: String,
+    @[serialization(name = "full_name")] name: String,
     email: Option[String],
     score: f64,
     active: bool,
@@ -22,7 +22,7 @@ type User = {
 @[derive(Serialize, Deserialize)]
 type Small = { id: i32, label: String }
 
-@[derive(Serialize, Deserialize), serial(unknown = "ignore")]
+@[derive(Serialize, Deserialize), serialization(unknown = "ignore")]
 type IdOnly = { id: i64 }
 
 @[derive(Serialize, Deserialize)]
@@ -41,7 +41,7 @@ type Count = { n: i64 }
 type Tiny = { n: u8 }
 
 @[derive(Deserialize)]
-type Mixed = { f: f64, n: f64, u: String, j: String, nu: String, d: time.DateTime, by: serial.Bytes, big: u64, arr: List[i64] }
+type Mixed = { f: f64, n: f64, u: String, j: String, nu: String, d: time.DateTime, by: serialization.Bytes, big: u64, arr: List[i64] }
 
 @[derive(Serialize, Deserialize)]
 type NewUser = { id: i64, full_name: String, email: Option[String], score: f64, active: bool, tags: List[String], born: time.DateTime }
